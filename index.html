@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>RestaurantPOS — Näyttö</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#alku">Restaurant<span>POS</span></a>
+      <nav aria-label="Päävalikko">
+        <a href="#ominaisuudet">Ominaisuudet</a>
+        <a href="#tekniikka">Tekniikka</a>
+        <a href="#tyonkulut">Työnkulut</a>
+        <a href="#tietokanta">Tietokanta</a>
+        <a href="#tietoturva">Tietoturva</a>
+        <a href="#testaus">Testaus</a>
+        <a href="#git">GitHub ja demo</a>
+      </nav>
+      <button class="fullscreen-button" id="fullscreen" type="button" aria-label="Koko näyttö" title="Koko näyttö (F)"><span aria-hidden="true">⛶</span><span class="fullscreen-label">Koko näyttö</span></button>
+    </div>
+  </header>
+
+  <main id="alku">
+    <section class="hero container" aria-labelledby="main-title">
+      <div class="hero-text">
+        <p class="eyebrow">OHJELMISTOKEHITYKSEN NÄYTTÖ</p>
+        <h1 id="main-title">Restaurant<span>POS</span></h1>
+        <p class="hero-subtitle">Ravintolan kassajärjestelmä</p>
+        <p class="intro">Itsenäisesti kehittämäni full stack -verkkosovellus ravintoloille.</p>
+        <div class="hero-actions"><a class="primary-link" href="#ominaisuudet">Keskeiset ominaisuudet <span aria-hidden="true">↓</span></a><a class="secondary-link" href="#tyonkulut">Katso työnkulut <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/restaurant-pos.jpg" alt="Havainnekuva ravintolan kassasta, QR-tilauksesta ja keittiönäkymästä." width="1536" height="1024">
+        <figcaption>Havainnekuva järjestelmästä</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="ominaisuudet">
+      <div class="section-heading">
+        <p class="eyebrow">JÄRJESTELMÄ</p>
+        <h2>Keskeiset ominaisuudet</h2>
+      </div>
+      <div class="feature-grid">
+        <article><h3>QR-tilaaminen</h3><p>Asiakas voi tilata omalla puhelimellaan.</p></article>
+        <article><h3>Digitaalinen ruokalista</h3><p>Tuotteet ja hinnat näkyvät verkossa.</p></article>
+        <article><h3>Keittiönäkymä</h3><p>Keittiö näkee saapuvat tilaukset.</p></article>
+        <article><h3>Tarjoilijan kutsuminen</h3><p>Asiakas voi pyytää palvelua.</p></article>
+        <article><h3>Kassatoiminnot</h3><p>Tilausten ja maksujen käsittely.</p></article>
+        <article><h3>Hallintapaneeli</h3><p>Hallinta ja myyntiraportit.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="tekniikka">
+      <div class="section-heading">
+        <p class="eyebrow">TEKNINEN TOTEUTUS</p>
+        <h2>Järjestelmän arkkitehtuuri</h2>
+        <p>Käyttöliittymä, palvelin ja tietokanta toimivat yhdessä.</p>
+      </div>
+      <div class="architecture flow" data-steps="3" aria-label="Järjestelmän arkkitehtuuri">
+        <article class="architecture-card">
+          <h3>Frontend</h3>
+          <p>Käyttöliittymä</p>
+          <strong>Next.js · TypeScript · React</strong><span>Tailwind CSS · shadcn/ui</span>
+        </article>
+        <div class="connector"><span>REST API</span><b aria-hidden="true" class="arrow horizontal">↔</b><b aria-hidden="true" class="arrow vertical">↕</b><small>Vastaukset</small></div>
+        <article class="architecture-card">
+          <h3>Backend</h3>
+          <p>Palvelin ja rajapinnat</p>
+          <strong>Node.js 24 · Express.js</strong><span>Prisma ORM</span>
+        </article>
+        <div class="connector"><span>Prisma</span><b aria-hidden="true" class="arrow horizontal">↔</b><b aria-hidden="true" class="arrow vertical">↕</b><small>Tietojen käsittely</small></div>
+        <article class="architecture-card">
+          <h3>Tietokanta</h3>
+          <p>Tietojen tallennus</p>
+          <strong>PostgreSQL</strong>
+        </article>
+      </div>
+      <div class="security-band">
+        <div><h3>Erillinen frontend ja backend</h3><p>Kaksi Git-repositorya</p></div>
+        <p class="security-text">Palvelin tarkistaa pyynnöt, oikeudet ja hinnat. Selain vastaa käyttöliittymästä.</p>
+      </div>
+    </section>
+
+    <section class="workflows-section" id="tyonkulut">
+      <div class="container">
+        <div class="section-heading dark-heading">
+          <p class="eyebrow">KÄYTTÄJÄPOLUT JA TYÖNKULUT</p>
+          <h2>Miten järjestelmä toimii?</h2>
+          <p>QR-, tarjoilija- ja kassatilaukset etenevät eri tavoin. Maksun ajankohta riippuu tilauskanavasta.</p>
+        </div>
+
+<article class="workflow-card ">
+      <div class="workflow-heading"><h3>Asiakkaan käyttäjäpolku</h3><p>QR-linkki kuuluu avoimeen pöytäistuntoon. Asiakas ei tarvitse henkilökunnan tunnusta.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><span class="step-number">01</span><strong>Skannaa QR-koodin</strong></div>
+<div class="connector"><span>Avaa linkin</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">02</span><strong>Selaa ruokalistaa</strong></div>
+<div class="connector"><span>Koko, maku, määrä</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Valitsee annoksen ja lisävalinnat</strong></div>
+<div class="connector"><span>Vahvistaa korin</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">04</span><strong>Lähettää tilauksen</strong></div>
+</div>
+      
+    </article>
+
+        <article class="workflow-card ">
+      <div class="workflow-heading"><h3>QR-tilauksen käsittely</h3><p>Palvelin tarkistaa tilauksen ennen kuin se menee keittiöön.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><span class="step-number">01</span><strong>Selain lähettää pyynnön</strong></div>
+<div class="connector"><span>REST API</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">02</span><strong>Tarkistaa QR-pääsyn ja tuotteet</strong></div>
+<div class="connector"><span>Hinta tietokannasta</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Laskee hinnan ja tallentaa</strong></div>
+<div class="connector"><span>CONFIRMED</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">04</span><strong>Keittiön tilausjono</strong></div>
+</div>
+      <p class="flow-note">Asiakas ei voi päättää lopullista hintaa.</p>
+    </article>
+
+        <article class="workflow-card ">
+      <div class="workflow-heading"><h3>Keittiön työnkulku</h3><p>Keittiö näkee vahvistetut tilaukset ja päivittää valmistuksen tilaa.</p></div>
+      <div class="flow workflow" data-steps="3" role="list">
+<div class="step" role="listitem"><strong>Tilaus vahvistettu</strong><small class="step-status">CONFIRMED</small></div>
+<div class="connector"><span>Aloita valmistus</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Valmistus aloitettu</strong><small class="step-status">PREPARING</small></div>
+<div class="connector"><span>Merkitse valmiiksi</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Tilaus valmis</strong><small class="step-status">READY</small></div>
+</div>
+      <p class="flow-note">Palvelin tarkistaa tilausversion. Vanhentunut muutos hylätään.</p>
+    </article>
+
+        <article class="workflow-card waiter-card">
+      <div class="workflow-heading"><h3>Tarjoilijan kutsuminen</h3><p>Kutsu liittyy pöytäistuntoon. Yhdellä pöytäistunnolla voi olla yksi keskeneräinen kutsu.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><strong>Asiakas kutsuu</strong><small class="step-status">REQUESTED</small></div>
+<div class="connector"><span>Pöytätieto</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Tarjoilija kuittaa</strong><small class="step-status">ACKNOWLEDGED</small></div>
+<div class="connector"><span>Menee pöytään</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Palvelee asiakasta</strong></div>
+<div class="connector"><span>Kuittaa palvelun</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Merkitsee hoidetuksi</strong><small class="step-status">RESOLVED</small></div>
+</div>
+      
+    </article>
+
+        <article class="workflow-card ">
+      <div class="workflow-heading"><h3>Tarjoilijan pöytätilaus</h3><p>Tarjoilija voi ottaa tilauksen vastaan, lähettää sen keittiöön ja merkitä valmiin tilauksen tarjoilluksi.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><span class="step-number">01</span><strong>Valitsee tai avaa pöydän</strong></div>
+<div class="connector"><span>Pöytäistunto</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">02</span><strong>Valitsee tuotteet</strong></div>
+<div class="connector"><span>Tilaustiedot</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Lähettää keittiöön</strong></div>
+<div class="connector"><span>READY</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Merkitsee tarjoilluksi</strong><small class="step-status">SERVED</small></div>
+</div>
+      <p class="flow-note">Pöydän maksu käsitellään erikseen kassalla.</p>
+    </article>
+
+        <article class="workflow-card ">
+      <div class="workflow-heading"><h3>Kassalta tehty tilaus</h3><p>Kassatilaus voi olla ravintolassa syötävä tai mukaan otettava. Maksu kirjataan ennen keittiöön siirtymistä.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><span class="step-number">01</span><strong>Valitsee tuotteet</strong></div>
+<div class="connector"><span>DINE_IN / TAKEAWAY</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">02</span><strong>Palvelin tarkistaa hinnan</strong></div>
+<div class="connector"><span>Ajantasainen summa</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Maksu ja lasku tallentuvat</strong></div>
+<div class="connector"><span>CONFIRMED</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">04</span><strong>Tilaus keittiöön</strong></div>
+</div>
+      <p class="flow-note">Mukaan otettavan tilauksen noutonumero on tilauksen tunnus.</p>
+    </article>
+
+        <article class="workflow-card payment-card">
+      <div class="workflow-heading"><h3>Pöydän yhteinen maksu</h3><p>QR- ja tarjoilijatilaukset maksetaan yhdessä, kun kaikki maksettavat tilaukset on tarjoiltu.</p></div>
+      <div class="flow workflow" data-steps="4" role="list">
+<div class="step" role="listitem"><strong>Tilaukset tarjoiltu</strong><small class="step-status">SERVED</small></div>
+<div class="connector"><span>Koko pöytä</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">02</span><strong>Palvelin tarkistaa tilaukset ja hinnan</strong></div>
+<div class="connector"><span>BillSale</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><span class="step-number">03</span><strong>Yksi lasku tallennetaan</strong></div>
+<div class="connector"><span>QR-pääsy poistuu</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+<div class="step" role="listitem"><strong>Pöytä suljetaan</strong><small class="step-status">CLOSED</small></div>
+</div>
+      <p class="flow-note">Lasku, tilausten päivitys, pöytäistunnon sulkeminen ja QR-pääsyn poisto tapahtuvat samassa transaktiossa.</p>
+    </article>
+      </div>
+    </section>
+
+    <section class="section container" id="tietokanta">
+      <div class="section-heading">
+        <p class="eyebrow">TIETOKANTA</p>
+        <h2>Tietokannan rakenne</h2>
+        <p>PostgreSQL · Prisma ORM</p>
+      </div>
+      <div class="database-map expanded-db">
+        <div class="db-legend er-legend" aria-label="Suhteiden merkinnät">
+          <span><b>1</b> yksi</span>
+          <span><b>N</b> nolla tai useampi</span>
+          <span><b>0..1</b> nolla tai yksi</span>
+        </div>
+        <div class="db-graph er-graph" role="img" aria-label="Tietokannan yhdeksän taulun suhdekaavio. RestaurantTable 1 : N TableSession. TableSession 0..1 : N Order. TableSession 1 : N ServiceCall. TableSession 0..1 : 0..1 BillSale. BillSale 0..1 : N Order. User 0..1 : N Order. Order 1 : N OrderItem ja OrderStatusHistory. Food 1 : N OrderItem.">
+          <div class="db-node db-table"><code>RestaurantTable</code><span>Ravintolan pöydät</span></div>
+          <div class="db-edge edge-table-session edge-vertical" aria-label="Yhdellä pöydällä voi olla useita pöytäistuntoja."><span class="cardinality start">1</span><span class="cardinality end">N</span></div>
+
+          <div class="db-node db-session primary-node"><code>TableSession</code><span>Pöytäistunto</span></div>
+          <div class="db-edge edge-session-bill edge-horizontal" aria-label="Pöytäistunto ja lasku liittyvät valinnaisesti toisiinsa."><span class="cardinality start">0..1</span><span class="cardinality end">0..1</span></div>
+          <div class="db-node db-bill"><code>BillSale</code><span>Laskut ja maksutiedot</span></div>
+          <div class="db-edge edge-session-call edge-horizontal" aria-label="Pöytäistunnolla voi olla useita palvelukutsuja."><span class="cardinality start">1</span><span class="cardinality end">N</span></div>
+          <div class="db-node db-call"><code>ServiceCall</code><span>Tarjoilijan kutsut</span></div>
+          <div class="db-edge edge-session-order edge-vertical" aria-label="Pöytäistunnolla voi olla useita tilauksia. Kaikki tilaukset eivät kuulu pöytäistuntoon."><span class="cardinality start">0..1</span><span class="cardinality end">N</span></div>
+          <div class="db-edge edge-bill-order edge-diagonal" aria-label="Yhteen laskuun voi kuulua useita tilauksia. Lasku on tilaukselle valinnainen."><span class="cardinality start">0..1</span><span class="cardinality end">N</span></div>
+
+          <div class="db-node db-order primary-node"><code>Order</code><span>Tilaukset</span></div>
+          <div class="db-node db-user"><code>User</code><span>Käyttäjät ja roolit</span></div>
+          <div class="db-edge edge-user-order edge-horizontal" aria-label="Käyttäjä voi luoda useita tilauksia. QR-tilauksella ei tarvitse olla henkilökunnan käyttäjää."><span class="cardinality start">0..1</span><span class="cardinality end">N</span></div>
+          <div class="db-edge edge-order-history edge-horizontal" aria-label="Tilauksella voi olla useita tilahistoriatapahtumia."><span class="cardinality start">1</span><span class="cardinality end">N</span></div>
+          <div class="db-node db-history"><code>OrderStatusHistory</code><span>Tilausten tilahistoria</span></div>
+          <div class="db-edge edge-order-item edge-vertical" aria-label="Yksi tilaus voi sisältää useita tilausrivejä."><span class="cardinality start">1</span><span class="cardinality end">N</span></div>
+
+          <div class="db-node db-item"><code>OrderItem</code><span>Tilatut tuotteet</span></div>
+          <div class="db-edge edge-food-item edge-horizontal" aria-label="Samaa tuotetta voidaan käyttää useilla tilausriveillä."><span class="cardinality start">N</span><span class="cardinality end">1</span></div>
+          <div class="db-node db-food"><code>Food</code><span>Ruokalistan tuotteet</span></div>
+        </div>
+
+        <!-- Same ER model in an easy-to-read stacked layout on narrow screens. -->
+        <div class="db-mobile">
+          <div class="db-mobile-core" aria-label="Tilauksen tietokantasuhteet">
+            <div class="db-node"><code>RestaurantTable</code><span>Ravintolan pöydät</span></div>
+            <div class="db-mobile-connection"><span>1</span><i aria-hidden="true"></i><span>N</span><small>Pöytäistunnot</small></div>
+            <div class="db-node primary-node"><code>TableSession</code><span>Pöytäistunto</span></div>
+            <div class="db-mobile-connection"><span>0..1</span><i aria-hidden="true"></i><span>N</span><small>Tilaukset</small></div>
+            <div class="db-node primary-node"><code>Order</code><span>Tilaukset</span></div>
+            <div class="db-mobile-connection"><span>1</span><i aria-hidden="true"></i><span>N</span><small>Tilausrivit</small></div>
+            <div class="db-node"><code>OrderItem</code><span>Tilatut tuotteet</span></div>
+          </div>
+          <div class="db-mobile-links">
+            <article><div class="mobile-relation"><code>TableSession</code><span>1 : N</span><code>ServiceCall</code></div><p>Tarjoilijan kutsut</p></article>
+            <article><div class="mobile-relation"><code>TableSession</code><span>0..1 : 0..1</span><code>BillSale</code></div><p>Pöytäistunnon lasku</p></article>
+            <article><div class="mobile-relation"><code>BillSale</code><span>0..1 : N</span><code>Order</code></div><p>Yksi lasku, useita tilauksia</p></article>
+            <article><div class="mobile-relation"><code>User</code><span>0..1 : N</span><code>Order</code></div><p>Käyttäjän luomat tilaukset</p></article>
+            <article><div class="mobile-relation"><code>Order</code><span>1 : N</span><code>OrderStatusHistory</code></div><p>Tilausten tilahistoria</p></article>
+            <article><div class="mobile-relation"><code>Food</code><span>1 : N</span><code>OrderItem</code></div><p>Ruokalistan tuotteet</p></article>
+          </div>
+        </div>
+        <p class="db-legend">Viivat kuvaavat taulujen välisiä suhteita, eivät työnkulkua.</p>
+      </div>
+      <div class="insight"><strong>Hintojen tilannekuva</strong><p>Tuotteen nimi ja hinta säilyvät tilausrivillä, vaikka ruokalista muuttuu myöhemmin.</p></div>
+      <p class="source-note"><a href="https://github.com/AlexNtrx/pos-restaurant-backend/blob/main/prisma/schema.prisma" target="_blank" rel="noopener noreferrer">Prisma schema ↗</a></p>
+    </section>
+
+    <section class="section container" id="tietoturva">
+      <div class="section-heading">
+        <p class="eyebrow">TIETOTURVA</p>
+        <h2>Tietoturva ja käyttöoikeudet</h2>
+        <p>Palvelin tarkistaa oikeudet, hinnat ja tilamuutokset.</p>
+      </div>
+      <div class="security-grid compact-security">
+        <article class="technical-card"><h3>JWT ja roolit</h3><p>Palvelin tunnistaa käyttäjän ja tarkistaa hänen nykyisen roolinsa.</p></article>
+        <article class="technical-card"><h3>Salasanan suojaus</h3><p>Uudet salasanat tallennetaan scrypt-tiivisteinä ja satunnaisella suolalla.</p></article>
+        <article class="technical-card"><h3>QR-pääsy</h3><p>Asiakas pääsee vain oman avoimen pöytäistunnon sallittuihin toimintoihin.</p></article>
+        <article class="technical-card"><h3>Hinnan tarkistus</h3><p>Palvelin laskee hinnat tietokannan tietojen perusteella.</p></article>
+      </div>
+      <h3 class="subheading">Käyttäjien oikeudet</h3>
+      <dl class="roles compact-roles">
+        <div><dt>Asiakas</dt><dd>Ruokalista, QR-tilaus ja tarjoilijan kutsu</dd></div>
+        <div><dt>Keittiö</dt><dd>Tilausten valmistaminen</dd></div>
+        <div><dt>Tarjoilija</dt><dd>Pöytätilaukset, tarjoilu ja asiakkaiden kutsut</dd></div>
+        <div><dt>Kassa</dt><dd>Kassatilaukset ja maksut</dd></div>
+        <div><dt>Ylläpitäjä</dt><dd>Hallintapaneeli ja myyntiraportit</dd></div>
+      </dl>
+      <div class="insight"><strong>Tietojen eheys</strong><p>Transaktio pitää tiedot yhtenäisinä, idempotenssi estää maksun tallentamisen kahdesti ja tilausversio estää vanhentuneet muutokset.</p></div>
+    </section>
+
+    <section class="section container" id="testaus">
+      <div class="section-heading">
+        <p class="eyebrow">TESTAUS</p>
+        <h2>Manuaalinen testaus</h2>
+      </div>
+      <div class="manual-flow flow" data-steps="4" aria-label="Manuaalisen testauksen vaiheet">
+        <div class="manual-step"><strong>1. Kokeile toimintoa</strong></div>
+        <div class="connector"><span>Havainto</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+        <div class="manual-step"><strong>2. Tarkista tulos</strong></div>
+        <div class="connector"><span>Jos virhe</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+        <div class="manual-step"><strong>3. Korjaa virhe</strong></div>
+        <div class="connector"><span>Korjaus</span><b class="arrow horizontal" aria-hidden="true">→</b><b class="arrow vertical" aria-hidden="true">↓</b></div>
+        <div class="manual-step"><strong>4. Testaa uudelleen</strong></div>
+      </div>
+      <div class="manual-table-wrap">
+        <table class="manual-table">
+          <caption>Esimerkkejä manuaalisen testauksen kohteista</caption>
+          <thead><tr><th scope="col">Testikohde</th><th scope="col">Tarkistettava asia</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Kirjautuminen</th><td>Oikea käyttäjä pääsee oikeisiin näkymiin.</td></tr>
+            <tr><th scope="row">QR-tilaaminen</th><td>Tilaus siirtyy asiakkaalta keittiöön.</td></tr>
+            <tr><th scope="row">Keittiönäkymä</th><td>Tilaus voidaan merkitä valmistukseen ja valmiiksi.</td></tr>
+            <tr><th scope="row">Tarjoilijan toiminta</th><td>Asiakkaan kutsu näkyy ja tilaus voidaan tarjoilla.</td></tr>
+            <tr><th scope="row">Kassa</th><td>Tuotteiden hinnat ja loppusumma ovat oikein.</td></tr>
+            <tr><th scope="row">Pöydän maksu</th><td>Tarjoillut tilaukset maksetaan yhdessä ja pöytä suljetaan.</td></tr>
+            <tr><th scope="row">Responsiivisuus</th><td>Käyttöliittymä toimii eri näyttöko'oilla.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section container" id="git">
+      <div class="section-heading">
+        <p class="eyebrow">LÄHDEKOODI JA DEMO</p>
+        <h2>GitHub ja demo</h2>
+      </div>
+      <div class="repo-grid simple-repos">
+        <article class="repo-card"><h3>Frontend</h3><p>Next.js · TypeScript</p><a href="https://github.com/AlexNtrx/pos-restaurant-nextjs" target="_blank" rel="noopener noreferrer">Avaa GitHub ↗</a></article>
+        <article class="repo-card"><h3>Backend</h3><p>Express.js · Prisma</p><a href="https://github.com/AlexNtrx/pos-restaurant-backend" target="_blank" rel="noopener noreferrer">Avaa GitHub ↗</a></article>
+      </div>
+      <div class="demo-strip"><div><h3>RestaurantPOS</h3><p>Julkaistu demo- ja portfoliosovellus.</p></div><a class="primary-link" href="https://pos-restaurant-nextjs.vercel.app" target="_blank" rel="noopener noreferrer">Avaa demo ↗</a></div>
+      <p class="source-note">Sovellus kirjaa maksutavan ja summan; se ei veloita pankkitiliä tai siirrä rahaa automaattisesti.</p>
+    </section>
+
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>RestaurantPOS · Ravintolan kassajärjestelmä</span><a href="#alku">Takaisin alkuun ↑</a></div></footer>
+  <span id="status" role="status" class="sr-only"></span>
+</body>
+</html>
